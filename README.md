@@ -103,6 +103,18 @@ Mount both volumes. The database holds orders, and `public/uploads` holds photos
 
 A single small VM, Fly.io, Railway, or any Docker host is a good fit. Cloudflare Workers would need the database calls swapped to D1. The SQL is ordinary SQLite, but this project does not ship a Workers adapter.
 
+## GitHub Pages test site
+
+`npm run build` is still the Node server build. The static test site is separate:
+
+```bash
+npm run build:pages
+```
+
+That sets `GITHUB_PAGES=true`, exports to `out/` with `basePath` `/bloom-west`, unoptimised images and trailing slashes. Browsing, the cart, suburb fees, the 1 pm AWST cutoff and `FESTIVE10` run in the browser. Checkout is demo only and stores `BW-` orders in `localStorage`. Admin shows a short note that it exists on the full version only.
+
+Pushing `main` on GitHub runs `.github/workflows/pages.yml`, which uploads that export and deploys it with GitHub Actions. The expected address is https://pnaelectronics.github.io/bloom-west/. In the repo, Settings → Pages must use source **GitHub Actions**. bloomwest.com.au is not registered and is not used for this test site.
+
 ## Images
 
 See `CREDITS.md`. Photos are Unsplash or Wikimedia Commons (CC0, public domain, or CC BY). Do not drop in pictures from another florist.

@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ShopImage } from "@/components/ShopImage";
 import { readCart } from "@/lib/cart";
 import { resolveLines } from "@/lib/catalog";
 import { formatAud } from "@/lib/format";
 import { summarise } from "@/lib/pricing";
 import { removeLine, updateQuantity } from "@/server/shop-actions";
 import { Totals } from "@/components/Totals";
+import { StaticCart } from "@/components/static/StaticCart";
+import { sitePath } from "@/lib/paths";
 
 export const metadata: Metadata = { title: "Cart", robots: { index: false, follow: false } };
-export const dynamic = "force-dynamic";
 
 export default async function CartPage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  if (process.env.GITHUB_PAGES === "true") return <StaticCart />;
   const sp = await searchParams;
   const cart = await readCart();
   const lines = resolveLines(cart.lines);
@@ -30,7 +32,7 @@ export default async function CartPage({
       ) : null}
       {lines.length === 0 ? (
         <p className="mt-6 max-w-lg text-lg">
-          Your cart is empty. <a className="underline" href="/shop">Browse the shop</a> and choose a bunch.
+          Your cart is empty. <a className="underline" href={sitePath("/shop")}>Browse the shop</a> and choose a bunch.
         </p>
       ) : (
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -38,12 +40,12 @@ export default async function CartPage({
             {lines.map((line) => (
               <li key={line.id} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 border-b border-line pb-6">
                 <div className="relative aspect-[4/5] bg-paper-deep">
-                  {line.image ? <Image src={line.image} alt={line.imageAlt} fill sizes="96px" className="object-cover" /> : null}
+                  {line.image ? <ShopImage src={line.image} alt={line.imageAlt} fill sizes="96px" className="object-cover" /> : null}
                 </div>
                 <div>
                   {line.available ? (
                     <h2 className="font-serif text-2xl">
-                      <a className="hover:underline" href={`/product/${line.slug}`}>{line.name}</a>
+                      <a className="hover:underline" href={sitePath(`/product/${line.slug}`)}>{line.name}</a>
                     </h2>
                   ) : (
                     <h2 className="font-serif text-2xl">No longer available</h2>
@@ -86,7 +88,7 @@ export default async function CartPage({
             <div className="mt-4">
               <Totals subtotal={totals.subtotalCents} discount={0} delivery={null} total={totals.subtotalCents} gst={Math.round(totals.subtotalCents / 11)} />
             </div>
-            <a className="btn btn-primary mt-5 w-full" href="/checkout">Checkout</a>
+            <a className="btn btn-primary mt-5 w-full" href={sitePath("/checkout")}>Checkout</a>
           </aside>
         </div>
       )}

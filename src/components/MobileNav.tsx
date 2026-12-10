@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { brand } from "@/config/brand";
 import { primaryNav } from "@/content/nav";
+import { sitePath } from "@/lib/paths";
 
 export function MobileNav({ count }: { count: number }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -35,7 +36,7 @@ export function MobileNav({ count }: { count: number }) {
               Close
             </button>
           </div>
-          <form action="/shop" className="flex gap-2">
+          <form action={sitePath("/shop")} className="flex gap-2">
             <label className="sr-only" htmlFor="mobile-search">
               Search the shop
             </label>
@@ -46,17 +47,17 @@ export function MobileNav({ count }: { count: number }) {
           </form>
           <nav className="flex flex-col gap-3 text-lg" aria-label="Mobile">
             {primaryNav.map((item) => (
-              <a key={item.href} href={item.href} className="underline-offset-4 hover:underline">
+              <a key={item.href} href={sitePath(item.href)} className="underline-offset-4 hover:underline">
                 {item.label}
               </a>
             ))}
             <p className="pt-2 text-sm font-semibold uppercase tracking-[0.14em] text-muted">Occasions</p>
             {brand.occasions.map((occasion) => (
-              <a key={occasion.id} href={`/shop?occasion=${occasion.id}`}>
+              <a key={occasion.id} href={sitePath(`/shop?occasion=${occasion.id}`)}>
                 {occasion.label}
               </a>
             ))}
-            <a href="/cart">Cart ({count})</a>
+            <a href={sitePath("/cart")}>Cart ({count})</a>
           </nav>
         </div>
       </dialog>

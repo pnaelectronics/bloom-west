@@ -6,16 +6,24 @@ import { Gallery } from "@/components/Gallery";
 import { Paragraphs } from "@/components/Paragraphs";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductForm } from "@/components/ProductForm";
+import { seedProducts } from "@/content/products";
+import { StaticProductPage } from "@/components/static/StaticProductPage";
 import { readCart } from "@/lib/cart";
 import { getProductBySlug, relatedProducts } from "@/lib/catalog";
 import { earliestDate, latestDate, perthNow } from "@/lib/delivery";
 import { formatAud, jsonLd } from "@/lib/format";
+import { sitePath } from "@/lib/paths";
 import { siteUrl } from "@/lib/site";
+import { staticProductBySlug } from "@/lib/static-catalog";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  if (process.env.GITHUB_PAGES !== "true") return [];
+  return seedProducts.map((product) => ({ slug: product.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const product = getProductBySlug((await params).slug);
+  const slug = (await params).slug;
+  const product = process.env.GITHUB_PAGES === "true" ? staticProductBySlug(slug) : getProductBySlug(slug);
   if (!product || !product.active) return { title: "Not found" };
   return {
     title: product.name,
@@ -32,6 +40,11 @@ export default async function ProductPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { slug } = await params;
+  if (process.env.GITHUB_PAGES === "true") {
+    const staticProduct = staticProductBySlug(slug);
+    if (!staticProduct) notFound();
+    return <StaticProductPage product={staticProduct} />;
+  }
   const sp = await searchParams;
   const product = getProductBySlug(slug);
   if (!product || !product.active) notFound();
@@ -66,7 +79,7 @@ export default async function ProductPage({
         <ol className="flex flex-wrap gap-2">
           <li><Link className="underline" href="/">Home</Link></li>
           <li aria-hidden="true">/</li>
-          <li><a className="underline" href="/shop">Shop</a></li>
+          <li><a className="underline" href={sitePath("/shop")}>Shop</a></li>
           <li aria-hidden="true">/</li>
           <li aria-current="page">{product.name}</li>
         </ol>

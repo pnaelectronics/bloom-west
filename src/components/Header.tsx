@@ -4,6 +4,7 @@ import { primaryNav } from "@/content/nav";
 import { readCart } from "@/lib/cart";
 import { Logo } from "@/components/Logo";
 import { MobileNav } from "@/components/MobileNav";
+import { sitePath } from "@/lib/paths";
 
 export async function Header() {
   const cart = await readCart();
@@ -26,7 +27,7 @@ export async function Header() {
         </Link>
         <nav className="hidden items-center gap-5 text-sm lg:flex" aria-label="Primary">
           {primaryNav.map((item) => (
-            <a key={item.href} href={item.href} className="underline-offset-4 hover:underline">
+            <a key={item.href} href={sitePath(item.href)} className="underline-offset-4 hover:underline">
               {item.label}
             </a>
           ))}
@@ -36,7 +37,7 @@ export async function Header() {
               <ul className="flex flex-col gap-2">
                 {brand.occasions.map((occasion) => (
                   <li key={occasion.id}>
-                    <a href={`/shop?occasion=${occasion.id}`} className="hover:underline">
+                    <a href={sitePath(`/shop?occasion=${occasion.id}`)} className="hover:underline">
                       {occasion.label}
                     </a>
                   </li>
@@ -45,14 +46,14 @@ export async function Header() {
             </div>
           </details>
         </nav>
-        <form action="/shop" className="ml-auto hidden min-w-0 flex-1 md:flex md:max-w-xs">
+        <form action={sitePath("/shop")} className="ml-auto hidden min-w-0 flex-1 md:flex md:max-w-xs">
           <label className="sr-only" htmlFor="site-search">
             Search the shop
           </label>
           <input id="site-search" name="q" className="field" placeholder="Search flowers" />
         </form>
         <a
-          href="/cart"
+          href={sitePath("/cart")}
           className="ml-auto inline-flex items-center gap-2 font-semibold md:ml-0"
           aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
         >

@@ -1,17 +1,19 @@
-import Image from "next/image";
+import { ShopImage } from "@/components/ShopImage";
 import { brand } from "@/config/brand";
 import { bestSellerSlugs, flowerArt, occasionArt, reviews, trustPoints } from "@/content/home";
 import { ProductCard } from "@/components/ProductCard";
+import { defaultBanner } from "@/content/home";
 import { listProducts } from "@/lib/catalog";
 import { jsonLd } from "@/lib/format";
+import { sitePath } from "@/lib/paths";
 import { getBanner } from "@/lib/settings";
 import { siteUrl } from "@/lib/site";
-
-export const dynamic = "force-dynamic";
+import { staticProducts } from "@/lib/static-catalog";
 
 export default function HomePage() {
-  const banner = getBanner();
-  const products = listProducts({});
+  const pages = process.env.GITHUB_PAGES === "true";
+  const banner = pages ? defaultBanner() : getBanner();
+  const products = pages ? staticProducts() : listProducts({});
   const bySlug = new Map(products.map((product) => [product.slug, product]));
   const picks = bestSellerSlugs.map((slug) => bySlug.get(slug)).filter((product) => product != null);
   const best = picks.length ? picks : products.filter((product) => product.featured).slice(0, 4);
@@ -52,16 +54,16 @@ export default function HomePage() {
             </p>
           ) : null}
           <div className="mt-6 flex flex-wrap gap-3">
-            <a className="btn btn-primary" href={banner.ctaHref}>
+            <a className="btn btn-primary" href={sitePath(banner.ctaHref)}>
               {banner.ctaLabel}
             </a>
-            <a className="btn btn-line" href={banner.secondaryCtaHref}>
+            <a className="btn btn-line" href={sitePath(banner.secondaryCtaHref)}>
               {banner.secondaryCtaLabel}
             </a>
           </div>
         </div>
         <div className="relative order-1 aspect-[4/5] bg-paper-deep lg:order-2 lg:col-span-6 lg:aspect-auto lg:min-h-[620px]">
-          <Image src={banner.image} alt={banner.imageAlt} fill priority className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <ShopImage src={banner.image} alt={banner.imageAlt} fill priority className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </section>
 
@@ -73,7 +75,7 @@ export default function HomePage() {
               Best sellers
             </h2>
           </div>
-          <a className="text-sm underline underline-offset-4" href="/shop?sort=featured">
+          <a className="text-sm underline underline-offset-4" href={sitePath("/shop?sort=featured")}>
             Shop all
           </a>
         </div>
@@ -94,8 +96,8 @@ export default function HomePage() {
             const art = occasionArt[occasion.id];
             return (
               <li key={occasion.id}>
-                <a href={`/shop?occasion=${occasion.id}`} className="group relative block aspect-[4/5] overflow-hidden bg-paper-deep">
-                  {art ? <Image src={art.src} alt={art.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" /> : null}
+                <a href={sitePath(`/shop?occasion=${occasion.id}`)} className="group relative block aspect-[4/5] overflow-hidden bg-paper-deep">
+                  {art ? <ShopImage src={art.src} alt={art.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" /> : null}
                   <span className="absolute inset-x-0 bottom-0 bg-ink px-3 py-2 font-serif text-lg text-paper">{occasion.label}</span>
                 </a>
               </li>
@@ -114,9 +116,9 @@ export default function HomePage() {
             const art = flowerArt[flower.id];
             return (
               <li key={flower.id}>
-                <a href={`/shop?flower=${flower.id}`} className="flex flex-col items-center gap-3 text-center">
+                <a href={sitePath(`/shop?flower=${flower.id}`)} className="flex flex-col items-center gap-3 text-center">
                   <span className="relative h-28 w-28 overflow-hidden rounded-full bg-paper-deep sm:h-32 sm:w-32">
-                    {art ? <Image src={art.src} alt={art.alt} fill sizes="128px" className="object-cover" /> : null}
+                    {art ? <ShopImage src={art.src} alt={art.alt} fill sizes="128px" className="object-cover" /> : null}
                   </span>
                   <span className="font-serif text-xl">{flower.label}</span>
                 </a>
@@ -133,15 +135,15 @@ export default function HomePage() {
         </h2>
         <p className="mt-2 text-sm text-muted">Filters use the Standard size. Prices include GST.</p>
         <div className="mt-6 grid gap-3 md:grid-cols-3">
-          <a href="/shop?price=under-50" className="flex min-h-40 flex-col justify-between bg-pine p-6 text-paper">
+          <a href={sitePath("/shop?price=under-50")} className="flex min-h-40 flex-col justify-between bg-pine p-6 text-paper">
             <span className="font-serif text-3xl">Under $50</span>
             <span>Posies, pots and small kindnesses</span>
           </a>
-          <a href="/shop?price=50-80" className="flex min-h-40 flex-col justify-between bg-clay p-6 text-paper">
+          <a href={sitePath("/shop?price=50-80")} className="flex min-h-40 flex-col justify-between bg-clay p-6 text-paper">
             <span className="font-serif text-3xl">$50 – $80</span>
             <span>The size most people send</span>
           </a>
-          <a href="/shop?price=80-plus" className="flex min-h-40 flex-col justify-between bg-ink p-6 text-paper">
+          <a href={sitePath("/shop?price=80-plus")} className="flex min-h-40 flex-col justify-between bg-ink p-6 text-paper">
             <span className="font-serif text-3xl">$80 and over</span>
             <span>Statement bunches and hampers</span>
           </a>

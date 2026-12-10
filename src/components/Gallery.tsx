@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ShopImage } from "@/components/ShopImage";
 import { useState } from "react";
 import type { ProductImage } from "@/lib/types";
 
@@ -11,7 +11,7 @@ export function Gallery({ images }: { images: ProductImage[] }) {
   return (
     <div>
       <div className="relative aspect-[4/5] bg-paper-deep">
-        <Image src={current.src} alt={current.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        <ShopImage src={current.src} alt={current.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
       </div>
       {images.length > 1 ? (
         <ul className="mt-3 grid grid-cols-4 gap-2">
@@ -24,7 +24,7 @@ export function Gallery({ images }: { images: ProductImage[] }) {
                 aria-current={imageIndex === index}
                 onClick={() => setIndex(imageIndex)}
               >
-                <Image src={image.src} alt="" fill sizes="120px" className="object-cover" />
+                <ShopImage src={image.src} alt="" fill sizes="120px" className="object-cover" />
               </button>
             </li>
           ))}

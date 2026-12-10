@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import { brand, categoryById, flowerById, occasionById, priceBandById } from "@/config/brand";
 import { ProductCard } from "@/components/ProductCard";
+import { Suspense } from "react";
+import { StaticShop } from "@/components/static/StaticShop";
 import { listProducts } from "@/lib/catalog";
+import { sitePath } from "@/lib/paths";
 import { parseShopQuery } from "@/lib/shop-query";
-
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
+  if (process.env.GITHUB_PAGES === "true") {
+    return { title: "Shop flowers", description: `Bouquets, plants and hampers from ${brand.name}, delivered across ${brand.deliveryArea}.` };
+  }
   const query = parseShopQuery(await searchParams);
   const occasion = query.occasion ? occasionById(query.occasion) : undefined;
   const flower = query.flower ? flowerById(query.flower) : undefined;
@@ -26,6 +30,13 @@ export default async function ShopPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  if (process.env.GITHUB_PAGES === "true") {
+    return (
+      <Suspense fallback={<p className="mx-auto max-w-6xl px-4 py-10">Loading the shop…</p>}>
+        <StaticShop />
+      </Suspense>
+    );
+  }
   const sp = await searchParams;
   const query = parseShopQuery(sp);
   const products = listProducts(query);
@@ -51,7 +62,7 @@ export default async function ShopPage({
       <p className="eyebrow">The shop</p>
       <h1 className="mt-2 font-serif text-4xl md:text-5xl">{title}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted">{lede}</p>
-      <form action="/shop" className="mt-8 grid gap-3 border border-line bg-card p-4 md:grid-cols-3 lg:grid-cols-6">
+      <form action={sitePath("/shop")} className="mt-8 grid gap-3 border border-line bg-card p-4 md:grid-cols-3 lg:grid-cols-6">
         <label className="text-sm font-semibold">
           Occasion
           <select className="field mt-1" name="occasion" defaultValue={query.occasion ?? ""}>
@@ -118,7 +129,7 @@ export default async function ShopPage({
       </p>
       {products.length === 0 ? (
         <p className="mt-8 max-w-lg text-lg">
-          Nothing matches those filters. <a className="underline" href="/shop">Clear them</a> and browse the full shop.
+          Nothing matches those filters. <a className="underline" href={sitePath("/shop")}>Clear them</a> and browse the full shop.
         </p>
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">

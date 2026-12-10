@@ -2,6 +2,7 @@ import "server-only";
 
 import { brand, isSizeId } from "@/config/brand";
 import { getDb } from "@/lib/db";
+import { filterProducts } from "@/lib/filter-products";
 import { sizePrice } from "@/lib/pricing";
 import type { CartLine, Product, ProductImage, ResolvedLine, ShopQuery } from "@/lib/types";
 
@@ -61,30 +62,7 @@ export function listAllProducts() {
 }
 
 export function listProducts(query: ShopQuery) {
-  let products = listAllProducts().filter((product) => product.active);
-  if (query.occasion) products = products.filter((product) => product.occasions.includes(query.occasion!));
-  if (query.flower) products = products.filter((product) => product.flower === query.flower);
-  if (query.category) products = products.filter((product) => product.category === query.category);
-  if (query.price === "under-50") products = products.filter((product) => product.priceCents < 5000);
-  if (query.price === "50-80") {
-    products = products.filter((product) => product.priceCents >= 5000 && product.priceCents <= 8000);
-  }
-  if (query.price === "80-plus") products = products.filter((product) => product.priceCents > 8000);
-  if (query.q) {
-    const needle = query.q.toLowerCase();
-    products = products.filter((product) => {
-      const haystack = [product.name, product.summary, product.flower, product.category, ...product.occasions]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(needle);
-    });
-  }
-  const byName = (a: Product, b: Product) => a.name.localeCompare(b.name, "en-AU");
-  if (query.sort === "price-asc") products.sort((a, b) => a.priceCents - b.priceCents || byName(a, b));
-  else if (query.sort === "price-desc") products.sort((a, b) => b.priceCents - a.priceCents || byName(a, b));
-  else if (query.sort === "name") products.sort(byName);
-  else products.sort((a, b) => Number(b.featured) - Number(a.featured) || byName(a, b));
-  return products;
+  return filterProducts(listAllProducts(), query);
 }
 
 export function getProductBySlug(slug: string) {

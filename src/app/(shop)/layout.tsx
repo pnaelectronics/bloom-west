@@ -1,9 +1,11 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-
-export const dynamic = "force-dynamic";
+import { StaticShell } from "@/components/static/StaticShell";
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
+  if (process.env.GITHUB_PAGES === "true") {
+    return <StaticShell>{children}</StaticShell>;
+  }
   return (
     <>
       <Header />

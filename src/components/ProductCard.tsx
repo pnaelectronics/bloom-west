@@ -1,6 +1,7 @@
-import Image from "next/image";
+import { ShopImage } from "@/components/ShopImage";
 import { occasionById } from "@/config/brand";
 import { formatAud } from "@/lib/format";
+import { sitePath } from "@/lib/paths";
 import type { Product } from "@/lib/types";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -8,9 +9,9 @@ export function ProductCard({ product }: { product: Product }) {
   const image = product.images[0];
   return (
     <article className="flex flex-col">
-      <a href={`/product/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden bg-paper-deep">
+      <a href={sitePath(`/product/${product.slug}`)} className="relative block aspect-[4/5] overflow-hidden bg-paper-deep">
         {image ? (
-          <Image
+          <ShopImage
             src={image.src}
             alt={image.alt}
             fill
@@ -27,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="pt-3">
         {occasion ? <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pine">{occasion.label}</p> : null}
         <h3 className="mt-1 font-serif text-xl leading-tight">
-          <a href={`/product/${product.slug}`} className="hover:underline">
+          <a href={sitePath(`/product/${product.slug}`)} className="hover:underline">
             {product.name}
           </a>
         </h3>

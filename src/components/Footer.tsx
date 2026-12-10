@@ -1,6 +1,7 @@
 import { brand } from "@/config/brand";
 import { helpNav } from "@/content/nav";
 import { Logo } from "@/components/Logo";
+import { sitePath } from "@/lib/paths";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -19,7 +20,7 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             {helpNav.map((item) => (
               <li key={item.href}>
-                <a className="underline-offset-4 hover:underline" href={item.href}>
+                <a className="underline-offset-4 hover:underline" href={sitePath(item.href)}>
                   {item.label}
                 </a>
               </li>

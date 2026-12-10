@@ -39,6 +39,10 @@ yarn-error.log*
 /public/uploads/*
 !/public/uploads/.gitkeep
 
+# static export
+/out
+/.pages-stash
+
 # vercel
 .vercel
 

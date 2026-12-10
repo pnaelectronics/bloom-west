@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ShopImage } from "@/components/ShopImage";
 import { brand } from "@/config/brand";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default function AboutPage() {
         </p>
       </div>
       <div className="relative aspect-[4/5] bg-paper-deep">
-        <Image src="/images/studio.jpg" alt="Buckets of roses and mixed flowers outside a flower shop" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+        <ShopImage src="/images/studio.jpg" alt="Buckets of roses and mixed flowers outside a flower shop" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
       </div>
     </div>
   );

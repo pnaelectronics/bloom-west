@@ -6,15 +6,17 @@ import { cutoffMinutes, perthNow } from "@/lib/delivery";
 import { getOrder } from "@/lib/orders";
 import { getBanner } from "@/lib/settings";
 import { paymentMode } from "@/lib/site";
+import { StaticCheckout } from "@/components/static/StaticCheckout";
+import { sitePath } from "@/lib/paths";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false, follow: false } };
-export const dynamic = "force-dynamic";
 
 export default async function CheckoutPage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  if (process.env.GITHUB_PAGES === "true") return <StaticCheckout />;
   const sp = await searchParams;
   const cart = await readCart();
   const lines = resolveLines(cart.lines).filter((line) => line.available);
@@ -33,7 +35,7 @@ export default async function CheckoutPage({
       </p>
       {lines.length === 0 && !cancelledOrder ? (
         <p className="mt-8 text-lg">
-          Your cart is empty. <a className="underline" href="/shop">Browse the shop</a> first.
+          Your cart is empty. <a className="underline" href={sitePath("/shop")}>Browse the shop</a> first.
         </p>
       ) : lines.length === 0 ? (
         <div className="mt-8">
