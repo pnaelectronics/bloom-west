@@ -1,18 +1,16 @@
-import { brand } from "@/config/brand";
-
 export function Logo({ inverted = false }: { inverted?: boolean }) {
   const tone = inverted ? "text-paper" : "text-ink";
   return (
-    <span className={`inline-flex items-center gap-2 ${inverted ? "text-paper" : "text-pine"}`}>
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="14.25" fill="none" stroke="currentColor" strokeWidth="1.25" />
-        <path
-          d="M16 24.5c.2-3.6 2.4-5.2 3.8-7.4 1.2-1.8 1.4-3.6.2-5.1-1.1-1.3-2.8-.8-3.9.8-1-1.6-2.8-2.1-4-.8-1.2 1.5-1 3.2.2 5.1 1.4 2.2 3.6 3.8 3.7 7.4Z"
-          fill="currentColor"
-        />
+    <span className={`inline-flex items-center gap-2.5 ${inverted ? "text-paper" : "text-pine"}`}>
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M5 23.5h24" fill="none" stroke="currentColor" strokeWidth="1.25" />
+        <path d="M11 23.5a6 6 0 0 1 12 0Z" fill="currentColor" />
+        <circle cx="24.5" cy="12" r="2.15" fill="currentColor" />
+        <path d="M24.5 14.2v5.6" fill="none" stroke="currentColor" strokeWidth="1.2" />
       </svg>
-      <span className={`font-serif text-[1.45rem] leading-none tracking-tight ${tone}`}>
-        {brand.name.split(" ")[0]} <span className="italic">{brand.name.split(" ").slice(1).join(" ")}</span>
+      <span className={`leading-none ${tone}`}>
+        <span className="font-serif text-[1.45rem] italic tracking-tight">Bloom</span>
+        <span className="ml-1.5 align-middle font-sans text-[0.78rem] font-semibold uppercase tracking-[0.2em]">West</span>
       </span>
     </span>
   );

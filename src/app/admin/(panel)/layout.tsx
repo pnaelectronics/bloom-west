@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { brand } from "@/config/brand";
 import { requireAdmin } from "@/lib/auth";
 import { logout } from "@/server/admin-actions";
 
@@ -22,7 +23,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
           <div>
             <p className="text-xs uppercase tracking-[0.16em]">Studio desk</p>
-            <a href="/admin" className="font-serif text-2xl">Perth Petals admin</a>
+            <a href="/admin" className="font-serif text-2xl">{brand.name} admin</a>
           </div>
           <nav className="flex flex-wrap items-center gap-4 text-sm" aria-label="Admin">
             {links.map((link) => (

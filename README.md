@@ -1,6 +1,6 @@
-# Perth Petals
+# Bloom West
 
-A small online flower shop for Greater Perth. It is an original design for Phong Bui, with the placeholder brand **Perth Petals**. It is not affiliated with any other florist.
+A small online flower shop for Greater Perth, run as a project for Phong Bui. The brand is **Bloom West**. The intended domain is bloomwest.com.au, which is not registered yet. It is not affiliated with any other florist.
 
 Customers can browse bouquets, plants and hampers, filter by occasion, flower and price, choose a size and add-ons, and check out with a Perth suburb, a delivery date and a card message. Prices are in Australian dollars and include GST.
 
@@ -92,11 +92,11 @@ Set the environment variables from `.env.example` on the host. Point `SITE_URL` 
 Docker:
 
 ```bash
-docker build -t perth-petals .
+docker build -t bloom-west .
 docker run --env-file .env.local -p 3000:3000 \
-  -v perth-data:/app/data \
-  -v perth-uploads:/app/public/uploads \
-  perth-petals
+  -v bloom-west-data:/app/data \
+  -v bloom-west-uploads:/app/public/uploads \
+  bloom-west
 ```
 
 Mount both volumes. The database holds orders, and `public/uploads` holds photos added in admin. Seed images in `public/images` are part of the image.

@@ -6,7 +6,7 @@ import { DatabaseSync } from "node:sqlite";
 import { seedProducts } from "@/content/products";
 import { defaultBanner } from "@/content/home";
 
-const globalForDb = globalThis as unknown as { __perthPetalsDb?: DatabaseSync };
+const globalForDb = globalThis as unknown as { __bloomWestDb?: DatabaseSync };
 
 function migrate(db: DatabaseSync) {
   db.exec(`
@@ -93,14 +93,14 @@ function seed(db: DatabaseSync) {
 }
 
 export function getDb() {
-  if (!globalForDb.__perthPetalsDb) {
+  if (!globalForDb.__bloomWestDb) {
     const dir = path.join(process.cwd(), "data");
     fs.mkdirSync(dir, { recursive: true });
     const db = new DatabaseSync(path.join(dir, "shop.db"), { timeout: 3000 });
     db.exec("PRAGMA journal_mode = WAL;");
     migrate(db);
     seed(db);
-    globalForDb.__perthPetalsDb = db;
+    globalForDb.__bloomWestDb = db;
   }
-  return globalForDb.__perthPetalsDb;
+  return globalForDb.__bloomWestDb;
 }

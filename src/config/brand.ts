@@ -4,14 +4,14 @@
  * Banner wording and the live promo code are edited in the admin after launch.
  */
 export const brand = {
-  name: "Perth Petals",
+  name: "Bloom West",
   owner: "Phong Bui",
   tagline: "Fresh flowers, gathered for Perth doorsteps",
   description:
-    "Perth Petals is a small flower studio in Perth, Western Australia. We hand-tie bouquets, plants and gift hampers and deliver them across Greater Perth.",
-  phone: "08 6189 2740",
-  phoneHref: "tel:+61861892740",
-  email: "hello@perthpetals.example",
+    "Bloom West is a small flower studio in Perth, Western Australia. We hand-tie bouquets, plants and gift hampers and deliver them across Greater Perth.",
+  phone: "08 0000 0000",
+  phoneHref: "tel:+61800000000",
+  email: "hello@bloomwest.com.au",
   street: "Murray Street",
   suburb: "Perth",
   state: "WA",

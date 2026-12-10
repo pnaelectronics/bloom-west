@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: brand.name,
       title: `${brand.name} — Flower delivery in Perth`,
       description: brand.description,
-      images: [{ url: "/images/hero.jpg", alt: "A hand-tied bouquet from Perth Petals" }],
+      images: [{ url: "/images/hero.jpg", alt: `A hand-tied bouquet from ${brand.name}` }],
     },
   };
 }

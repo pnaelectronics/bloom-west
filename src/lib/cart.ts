@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { isSizeId } from "@/config/brand";
 import type { Cart, CartLine } from "@/lib/types";
 
-const COOKIE = "pp_cart";
+const COOKIE = "bw_cart";
 
 function emptyCart(): Cart {
   return { lines: [], deliveryDate: null, promoCode: "" };

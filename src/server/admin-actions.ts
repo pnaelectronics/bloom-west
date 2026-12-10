@@ -50,7 +50,14 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
   const price = dollarsToCents(field(formData, "price"));
   const compareRaw = field(formData, "compareAt");
   const compare = compareRaw ? dollarsToCents(compareRaw) : null;
-  const occasions = formData.getAll("occasions").map(String).filter((item) => brand.occasions.some((occasion) => occasion.id === item));
+  const selectedOccasions = new Set(
+    formData.getAll("occasions").map(String).filter((item) => brand.occasions.some((occasion) => occasion.id === item)),
+  );
+  const previousOccasions = existing?.occasions ?? [];
+  const occasions = [
+    ...previousOccasions.filter((id) => selectedOccasions.has(id)),
+    ...brand.occasions.map((occasion) => occasion.id).filter((id) => selectedOccasions.has(id) && !previousOccasions.includes(id)),
+  ];
   const errors: Record<string, string> = {};
   if (name.length < 2 || name.length > 80) errors.name = "Enter a name under 80 characters.";
   if (summary.length < 10 || summary.length > 180) errors.summary = "Write a short summary, between 10 and 180 characters.";
@@ -60,7 +67,7 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
   if (!brand.flowers.some((item) => item.id === flower)) errors.flower = "Choose a flower type.";
   if (price == null || price < 1000 || price > 50000) errors.price = "Enter a Standard price between $10 and $500.";
   if (compareRaw && (compare == null || compare <= (price ?? 0))) errors.compareAt = "The was-price must be higher than the selling price.";
-  if (occasions.length === 0) errors.occasions = "Choose at least one occasion.";
+  if (selectedOccasions.size === 0) errors.occasions = "Choose at least one occasion.";
 
   const kept = new Set(formData.getAll("keep").map(String));
   const images: ProductImage[] = (existing?.images ?? []).filter((image) => kept.has(image.src));

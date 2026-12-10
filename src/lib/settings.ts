@@ -39,7 +39,7 @@ export function nextOrderNumber() {
        ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
     ).run(String(next));
     db.exec("COMMIT");
-    return `PP-${next}`;
+    return `BW-${next}`;
   } catch (error) {
     db.exec("ROLLBACK");
     throw error;

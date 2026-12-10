@@ -4,7 +4,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-const COOKIE = "pp_admin";
+const COOKIE = "bw_admin";
 
 function sessionSecret() {
   const secret = process.env.SESSION_SECRET || "";

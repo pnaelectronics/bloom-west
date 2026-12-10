@@ -1,6 +1,6 @@
 # Image credits
 
-Photographs in `public/images` are freely licensed. Perth Petals does not claim copyright in them. If you replace a photo, replace its row here too.
+Photographs in `public/images` are freely licensed. Bloom West does not claim copyright in them. If you replace a photo, replace its row here too.
 
 Unsplash photographs are used under the [Unsplash Licence](https://unsplash.com/license). The downloaded files do not embed a photographer name, so the credit is the image URL.
 
